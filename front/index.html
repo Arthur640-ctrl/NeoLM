@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoLM Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tableau de bord -->
+    <link rel="stylesheet" href="tb.css">
+
+    <!-- Inference -->
+    <link rel="stylesheet" href="inf.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>NeoLM</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active">Tableau de bord</a>
+                <a href="#inference" class="nav-item">Inférence</a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <section class="main-content-section" id="dashboard">
+                <h1>Tableau de bord</h1>
+
+                <div class="tb_models_loaded">
+
+                    <div class="tb_models_loaded_header">
+                        <p>Modèles chargés</p>
+
+                        <div>
+                            <span id="tb_models_count">0 modèle</span>
+
+                            <button class="tb_load_model_button">
+                                Charger un modèle
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tb_models_loaded_list" id="tb_models_loaded_list">
+                        <!-- modèles -->
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="main-content-section" id="inference">
+                <div class="inference-header">
+
+                    <h1>Inférence</h1>
+                </div>
+
+
+                <div class="inf_columns">
+                    <div class="inf_window">
+
+                        <div class="inf_window_header">
+                            <!-- Instance -->
+                            <select class="inf_instance_select" id="w1_instance_input">
+                                <option value="">Instance</option>
+                                <option value="instance_1">instance_1</option>
+                                <option value="instance_2">instance_2</option>
+                                <option value="instance_3">instance_3</option>
+                            </select>
+
+                            <!-- Step -->
+                            <div>
+                                <label for="step">
+                                    Steps
+                                </label>
+                                <input
+                                    type="number"
+                                    class="inf_step"
+                                    min="1"
+                                    value="10"
+                                    id="w1_step_input"
+                                >
+                            </div>
+
+                            <!-- Temperature -->
+                            <div class="inf_temperature">
+                                <label for="temperature">
+                                    Temperature
+                                </label>
+
+                                <input
+                                    type="range"
+                                    min="0.1"
+                                    max="1.0"
+                                    step="0.05"
+                                    value="0.8"
+                                    id="w1_temperature_input"
+                                >
+
+                                <label id="w1_temperature_display">
+                                    0.8
+                                </label>
+                            </div>
+
+
+                            <!-- Top-K -->
+                            <div>
+                                <label for="top_k">
+                                    Top-K
+                                </label>
+                                <input
+                                    type="number"
+                                    class="inf_topk"
+                                    min="1"
+                                    value="10"
+                                    id="w1_topk_input"
+                                >
+                            </div>
+                            
+
+                        </div>
+
+
+                        <div class="inf_window_playground">
+                            <div id="w1_editor" class="editor" contenteditable="true" spellcheck="false"></div>
+                            
+                        </div>
+                        
+                        <div>
+                            <button class="inf_action_button" id="w1_generate_button">Générer</button>
+                            <button class="inf_danger_button" id="w1_reset_button">Reset</button>
+                        </div>
+
+                    </div>
+                    <div class="inf_window">
+
+                        <div class="inf_window_header">
+
+                            <!-- Instance -->
+                            <select
+                                class="inf_instance_select"
+                                id="w2_instance_input"
+                            >
+                                <option value="">Instance</option>
+                            </select>
+
+
+                            <!-- Step -->
+                            <div>
+                                <label for="w2_step_input">
+                                    Steps
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="inf_step"
+                                    min="1"
+                                    value="10"
+                                    id="w2_step_input"
+                                >
+                            </div>
+
+
+                            <!-- Temperature -->
+                            <div class="inf_temperature">
+
+                                <label for="w2_temperature_input">
+                                    Temperature
+                                </label>
+
+                                <input
+                                    type="range"
+                                    min="0.1"
+                                    max="1.0"
+                                    step="0.05"
+                                    value="0.8"
+                                    id="w2_temperature_input"
+                                >
+
+                                <label id="w2_temperature_display">
+                                    0.8
+                                </label>
+
+                            </div>
+
+
+                            <!-- Top-K -->
+                            <div>
+                                <label for="w2_topk_input">
+                                    Top-K
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="inf_topk"
+                                    min="1"
+                                    value="10"
+                                    id="w2_topk_input"
+                                >
+                            </div>
+
+                        </div>
+
+
+                        <div class="inf_window_playground">
+
+                            <div
+                                id="w2_editor"
+                                class="editor"
+                                contenteditable="true"
+                                spellcheck="false"
+                            ></div>
+
+                        </div>
+
+
+                        <div>
+
+                            <button
+                                class="inf_action_button"
+                                id="w2_generate_button"
+                            >
+                                Générer
+                            </button>
+
+                            <button
+                                class="inf_danger_button"
+                                id="w2_reset_button"
+                            >
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        
+    </div>
+
+    <div class="tb_modal_overlay" id="tb_load_model_modal">
+
+        <div class="tb_modal">
+
+            <div class="tb_modal_header">
+
+                <h2>Charger un modèle</h2>
+
+                <button
+                    class="tb_modal_close"
+                    id="tb_load_model_close"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="tb_modal_body">
+
+                <div class="tb_form_group">
+
+                    <label for="tb_model_select">
+                        Modèle
+                    </label>
+
+                    <select id="tb_model_select">
+                        <option value="">
+                            Chargement...
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <div class="tb_form_group">
+
+                    <label for="tb_model_path">
+                        Checkpoint
+                    </label>
+
+                    <input
+                        type="text"
+                        id="tb_model_path"
+                        placeholder="D:/NeoLM/saves/.../model.pt"
+                        value="Z:\NeoLM\saves\v_1_1_0\1_step_4720052"
+                    >
+
+                </div>
+
+
+                <div class="tb_form_group">
+
+                    <label for="tb_tokenizer_path">
+                        Tokenizer
+                    </label>
+
+                    <input
+                        type="text"
+                        id="tb_tokenizer_path"
+                        placeholder="D:/NeoLM/saves/.../tokenizer.json"
+                        value="C:\Users\g_e_o\Documents\new-ai-model\saves\v_1_1_0\tokenizer_v_1_1_0.json"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="tb_modal_footer">
+
+                <button
+                    class="tb_modal_cancel"
+                    id="tb_load_model_cancel"
+                    type="button"
+                >
+                    Annuler
+                </button>
+
+                <button
+                    class="tb_modal_confirm"
+                    id="tb_load_model_confirm"
+                    type="button"
+                    disabled
+                >
+                    Charger
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="tb.js"></script>
+    <script src="inf.js"></script>
+
+    <script>
+
+        const navItems = document.querySelectorAll(".nav-item")
+        const sections = document.querySelectorAll(".main-content-section")
+
+
+        function switchTab() {
+
+            const currentTab =
+                window.location.hash.substring(1) || "dashboard"
+
+
+            // Afficher / cacher les sections
+
+            sections.forEach(section => {
+
+                if (section.id === currentTab) {
+                    section.style.display = "block"
+                } else {
+                    section.style.display = "none"
+                }
+
+            })
+
+
+            // Gestion de l'état actif du menu
+
+            navItems.forEach(navItem => {
+
+                const target =
+                    navItem.getAttribute("href").substring(1)
+
+                navItem.classList.toggle(
+                    "active",
+                    target === currentTab
+                )
+
+            })
+
+        }
+
+
+        // Quand le hash change
+
+        window.addEventListener(
+            "hashchange",
+            switchTab
+        )
+
+
+        // Au chargement
+
+        switchTab()
+
+    </script>
+</body>
+</html>

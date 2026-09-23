@@ -4,7 +4,7 @@ import re
 import matplotlib.pyplot as plt
 import json
 
-from old.bpe.tokenizer import BPETokenizer
+from bpe.tokenizer import BPETokenizer
 
 class LLM:
     def __init__(
