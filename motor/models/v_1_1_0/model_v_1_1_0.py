@@ -555,7 +555,25 @@ class Model(nn.Module):
                     global_step += current_batch_size
 
                     if global_step // 20000 > previous_step // 20000:
-                        self.save(path=f"{save_path}_step_{global_step}")
+
+                        success = False
+                        attempts = 0
+                        max_attempts = 5
+
+                        while not success and attempts < max_attempts:
+                            attempts += 1
+
+                            try:
+                                self.save(path=f"{save_path}_step_{global_step}")
+                                success = True
+                                print(f"Checkpoint sauvegardé {global_step}.")
+
+                            except Exception as e:
+                                print(f"Échec de sauvegarde ({attempts}/{max_attempts}) : {e}")
+
+                        if not success:
+                            print("ERREUR : impossible de sauvegarder le checkpoint.")
+
                         print(f"Checkpoint intermédiaire sauvegardé au step {global_step}")
 
             avg_loss = total_loss / global_step if global_step > 0 else 0
